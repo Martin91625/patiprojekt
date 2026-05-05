@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 public class UserSceneController {
 
@@ -53,6 +54,11 @@ public class UserSceneController {
     public void initialize() {
         System.out.println("user scene initialization. . .");
         initEvent();
+        this.usernameColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
+        this.passwordColumn.setCellValueFactory(new PropertyValueFactory<>("password"));
+        this.roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
+
+        
     }    
 
     private void initEvent() {
