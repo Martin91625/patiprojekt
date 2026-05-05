@@ -27,16 +27,18 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("MainScene"), 640, 480);
+        scene = new Scene(loadFXML("LoginScene"), 640, 480);
         stage.setScene(scene);
         stage.show();
     }
 
+    @SuppressWarnings("CallToPrintStackTrace")
     public static void setRoot(String fxml) {
         try {
             trySetRoot(fxml);
         } catch (IOException e) {
             System.err.println(e.getMessage() + "\nHiba az fxml fájl betöltése közben.");
+			e.printStackTrace();
         }
     }
 
@@ -50,7 +52,7 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
-        launch();
+		launch();
     }
 
 }
