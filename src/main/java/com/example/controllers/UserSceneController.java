@@ -1,5 +1,8 @@
 package com.example.controllers;
 
+import java.util.List;
+
+import com.example.models.Storage;
 import com.example.models.User;
 
 import javafx.fxml.FXML;
@@ -54,11 +57,13 @@ public class UserSceneController {
     public void initialize() {
         System.out.println("user scene initialization. . .");
         initEvent();
-        this.usernameColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
+        this.usernameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
         this.passwordColumn.setCellValueFactory(new PropertyValueFactory<>("password"));
         this.roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
 
-        
+        List<User> userList = Storage.readFile();
+
+        usersTable.getItems().addAll(userList);
     }    
 
     private void initEvent() {

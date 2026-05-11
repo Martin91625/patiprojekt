@@ -26,8 +26,8 @@ public class LoginSceneController {
     }
 
     private void onClickLoginButton() {
-        String username = usernameInput.getText();
-        String password = passwordInput.getText();
+        // String username = usernameInput.getText();
+        // String password = passwordInput.getText();
 
         com.example.App.setRoot("MainScene");
     }
