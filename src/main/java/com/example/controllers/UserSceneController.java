@@ -36,6 +36,9 @@ public class UserSceneController {
     @FXML
     private Button saveButton;
 
+    @FXML
+    private Button generatePasswordButton;
+
     // TEXT FIELDS
     @FXML
     private TextField passwordField;
