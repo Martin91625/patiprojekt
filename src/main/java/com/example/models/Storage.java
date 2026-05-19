@@ -2,6 +2,8 @@ package com.example.models;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -9,6 +11,7 @@ import java.util.Scanner;
 public class Storage {
     
     private final static File FILENAME = new File("users.txt");
+    private final static String HEADER = "username:password:role\n";
 
     public static List<User> readFile() {
         try {
@@ -34,5 +37,22 @@ public class Storage {
             }
         }
         return userList;
+    }
+
+    public static void writeToFile(List<User> userList){
+        try {
+            tryWriteToFile(userList);
+        } catch (IOException e) {
+            System.err.println(e.getMessage() + "\nHiba a fájlba írás közben");
+        }
+    }
+
+    private static void tryWriteToFile(List<User> userList) throws IOException {
+        try(FileWriter filewriter = new FileWriter(FILENAME)) {
+            filewriter.write(HEADER);
+            for (User user : userList) {
+                filewriter.write(user.getUsername() + ":" + user.getPassword() + ":" + user.getRole() + "\n");
+            }
+        }
     }
 }
