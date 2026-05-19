@@ -1,2 +1,3 @@
 username:password:role
 martin:123:admin
+admin:titok:admin
