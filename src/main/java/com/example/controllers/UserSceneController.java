@@ -2,6 +2,7 @@ package com.example.controllers;
 
 import java.util.List;
 
+import com.example.models.Password;
 import com.example.models.Storage;
 import com.example.models.User;
 
@@ -73,7 +74,6 @@ public class UserSceneController {
         List<User> userList = Storage.readFile();
 
         usersTable.getItems().addAll(userList);
-        System.out.println(usersTable.getSelectionModel().getSelectedItem());
     }    
 
     private void initEvents() {
@@ -82,6 +82,7 @@ public class UserSceneController {
         modifyButton.setOnAction(e -> onClickModifyUserButton());
         deleteButton.setOnAction(e -> onClickDeleteUserButton());
         saveButton.setOnAction(e -> onClickSaveUsersButton());
+        generatePasswordButton.setOnAction(e -> onClickGeneratePasswordButton());
         usersTable.setOnMouseClicked(e -> onDoubleClickTable(e));
     }
     
@@ -94,6 +95,9 @@ public class UserSceneController {
     }
 
     private void onClickModifyUserButton(){
+        if(!checkFields()) {
+            return;
+        }
         int index = usersTable
             .getSelectionModel()
             .getFocusedIndex();
@@ -104,7 +108,7 @@ public class UserSceneController {
         usersTable.getItems().set(index, selectedUser);
         clearFields();
         toggleEditMode();
-        clearSelection();
+        //clearSelection();
     }
 
     private void onClickDeleteUserButton(){
@@ -115,13 +119,17 @@ public class UserSceneController {
         table.remove(index);
         clearFields();
         toggleEditMode();
-        clearSelection();
+        //clearSelection();
 
     }
 
     private void onClickSaveUsersButton() {
         Storage.writeToFile(usersTable.getItems());
         System.out.println("Módosítások elmentve");
+    }
+
+    private void onClickGeneratePasswordButton() {
+        passwordField.setText(Password.generate());
     }
 
     private void onDoubleClickTable(MouseEvent e) {
@@ -140,11 +148,7 @@ public class UserSceneController {
     }
 
     private void startAdd() {
-        if (!isValidFields()) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Hiba");
-            alert.setContentText("A mezők nem lehetnek üresek!");
-            alert.showAndWait();
+        if(!checkFields()) {
             return;
         }
         User user = new User();
@@ -162,28 +166,40 @@ public class UserSceneController {
                 !roleField.getText().isEmpty();
     }
 
+    private boolean checkFields() {
+        if (!isValidFields()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Hiba");
+            alert.setContentText("A mezők nem lehetnek üresek!");
+            alert.showAndWait();
+            return false;
+        }
+
+        if(!Password.isValid(passwordField.getText())) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Hiba");
+            alert.setContentText("A jelszó nem felel meg a követelményeknek");
+            alert.showAndWait();
+            return false;
+        }
+        return true;
+    }
+
     private void clearFields() {
         usernameField.setText("");
         passwordField.setText("");
         roleField.setText("");
     }
 
-    private void clearSelection() {
-        usersTable.setSelectionModel(null);
-    }
+    // private void clearSelection() {
+    //     usersTable.setSelectionModel(null);
+    // }
 
     private void toggleEditMode() {
-        // if(modifyButton.isDisable() && !usersTable.isDisable()) {
-        //     modifyButton.setDisable(false);
-        //     usersTable.setDisable(true);
-        // } else {
-        //     modifyButton.setDisable(true);
-        //     usersTable.setDisable(false);
-        // }
+        addButton.setDisable(!addButton.isDisable());
         modifyButton.setDisable(!modifyButton.isDisable());
         deleteButton.setDisable(!deleteButton.isDisable());
         usersTable.setDisable(!usersTable.isDisable());
-
     }
 }
 

@@ -7,7 +7,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.Pane?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controllers.UserSceneController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.controllers.UserSceneController">
    <children>
       <Label layoutX="258.0" layoutY="14.0" text="Felhasználók" />
       <Button fx:id="backToMainScene" layoutX="14.0" layoutY="10.0" mnemonicParsing="false" text="Vissza" />
@@ -28,6 +28,6 @@
       <Button fx:id="modifyButton" disable="true" layoutX="125.0" layoutY="327.0" mnemonicParsing="false" text="Módosítás" />
       <Button fx:id="deleteButton" disable="true" layoutX="220.0" layoutY="327.0" mnemonicParsing="false" text="Törlés" />
       <Button fx:id="saveButton" layoutX="440.0" layoutY="351.0" mnemonicParsing="false" text="Mentés" />
-      <Button fx:id="passwordGeneratorButton" layoutX="288.0" layoutY="327.0" mnemonicParsing="false" text="Jelszó generálás" />
+      <Button fx:id="generatePasswordButton" layoutX="288.0" layoutY="327.0" mnemonicParsing="false" text="Jelszó generálás" />
    </children>
 </Pane>
